@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoryn Naruto Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: radial-gradient(circle at top, #0a0a0a, #1b1b2f);
+    color: #f5f5f5;
+    text-align: center;
+    padding: 30px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5em;
+    color: #ff6f61;
+    text-shadow: 0 0 10px #ff6f61, 0 0 20px #ff6f61;
+    margin-bottom: 20px;
+  }
+
+  #quiz, #result {
+    max-width: 700px;
+    margin: auto;
+    background: rgba(20, 20, 40, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff6f61, 0 0 50px #ff6f61 inset;
+    transition: all 0.5s ease;
+    position: relative;
+  }
+
+  #question {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+
+  button {
+    display: block;
+    margin: 12px auto;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff6f61, #ffb88c);
+    color: #0a0a0a;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff6f61, 0 0 30px #ffb88c;
+  }
+
+  #result img {
+    width: 250px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 0 25px #ff6f61;
+    transition: transform 0.3s;
+  }
+
+  #result img:hover {
+    transform: scale(1.05);
+  }
+
+  #characterName {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2em;
+    color: #ff6f61;
+    text-shadow: 0 0 10px #ff6f61, 0 0 20px #ffb88c;
+  }
+
+  #characterDesc {
+    font-size: 1.2em;
+    color: #ddd;
+    margin-top: 10px;
+  }
+
+  /* Top-right Zoryn Hub Button */
+  #hubBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #61ffb8, #1effd5);
+    color: #0a0a0a;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 0 10px #61ffb8, 0 0 20px #1effd5 inset;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #hubBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #61ffb8, 0 0 30px #1effd5 inset;
+  }
+</style>
+</head>
+<body>
+
+<a id="hubBtn" href="https://thezoryn.github.io/zoryn/" target="_blank">Go to Zoryn Hub</a>
+
+<h1>Zoryn's Naruto Quiz</h1>
+<div id="quiz">
+  <div id="question"></div>
+  <div id="answers"></div>
+</div>
+
+<div id="result" style="display:none;">
+  <h2 id="characterName"></h2>
+  <img id="characterImage" src="" alt="Character Image">
+  <p id="characterDesc"></p>
+</div>
+
+<script>
+// Placeholder images
+const characters = {
+  "Naruto": { image: "https://via.placeholder.com/250x300?text=Naruto", desc: "Energetic, brave, and never gives up." },
+  "Sasuke": { image: "https://via.placeholder.com/250x300?text=Sasuke", desc: "Cool, strategic, and determined." },
+  "Sakura": { image: "https://via.placeholder.com/250x300?text=Sakura", desc: "Caring, intelligent, and strong-willed." },
+  "Kakashi": { image: "https://via.placeholder.com/250x300?text=Kakashi", desc: "Laid-back, wise, and mysterious." },
+  "Shikamaru": { image: "https://via.placeholder.com/250x300?text=Shikamaru", desc: "Lazy but brilliant and strategic." },
+  "Hinata": { image: "https://via.placeholder.com/250x300?text=Hinata", desc: "Shy, kind-hearted, and determined." },
+  "Neji": { image: "https://via.placeholder.com/250x300?text=Neji", desc: "Serious, disciplined, and talented." },
+  "Gaara": { image: "https://via.placeholder.com/250x300?text=Gaara", desc: "Reserved, powerful, and protective." },
+  "Rock Lee": { image: "https://via.placeholder.com/250x300?text=Rock+Lee", desc: "Energetic, hardworking, and determined." },
+  "Itachi": { image: "https://via.placeholder.com/250x300?text=Itachi", desc: "Mysterious, intelligent, and calm." }
+};
+
+// Questions same as before
+const questions = [
+  {question:"What's your favorite activity?", answers:[{text:"Training / Working hard", points:{Naruto:2, RockLee:2, Sasuke:1}}, {text:"Strategizing / Planning", points:{Shikamaru:2, Kakashi:1, Neji:1}}, {text:"Helping friends / Caring", points:{Sakura:2, Hinata:2, Naruto:1}}, {text:"Being mysterious / Alone", points:{Itachi:2, Gaara:2, Sasuke:1}}]},
+  {question:"Choose a color:", answers:[{text:"Orange", points:{Naruto:2}}, {text:"Blue", points:{Sasuke:2, Kakashi:1}}, {text:"Pink", points:{Sakura:2}}, {text:"Green", points:{RockLee:2}}, {text:"Red", points:{Gaara:2}}]},
+  {question:"Pick a pet:", answers:[{text:"Dog", points:{Naruto:2, RockLee:1}}, {text:"Cat", points:{Sakura:1, Hinata:2}}, {text:"None", points:{Itachi:2, Sasuke:1}}]},
+  {question:"Your ideal weekend:", answers:[{text:"Training / Fighting", points:{Naruto:2, RockLee:2, Sasuke:1}}, {text:"Reading / Relaxing", points:{Shikamaru:2, Kakashi:1}}, {text:"Helping family / Friends", points:{Sakura:2, Hinata:2}}, {text:"Being alone / Reflecting", points:{Itachi:2, Gaara:2}}]},
+  {question:"Your biggest strength:", answers:[{text:"Determination", points:{Naruto:2, RockLee:2}}, {text:"Intelligence", points:{Shikamaru:2, Itachi:1, Kakashi:1}}, {text:"Kindness", points:{Sakura:2, Hinata:2}}, {text:"Power / Control", points:{Gaara:2, Sasuke:1}}]},
+  {question:"Pick a weapon:", answers:[{text:"Kunai / Ninja Tools", points:{Sasuke:2, Kakashi:2}}, {text:"None (Taijutsu)", points:{RockLee:2, Naruto:1}}, {text:"Medical / Support", points:{Sakura:2, Hinata:1}}, {text:"Sand / Chakra", points:{Gaara:2}}, {text:"Shuriken / Genjutsu", points:{Itachi:2, Neji:1}}]},
+  {question:"Choose a personality trait:", answers:[{text:"Brave", points:{Naruto:2, RockLee:2}}, {text:"Calm", points:{Itachi:2, Kakashi:1, Neji:1}}, {text:"Caring", points:{Sakura:2, Hinata:2}}, {text:"Strategic", points:{Shikamaru:2, Sasuke:1}}, {text:"Mysterious", points:{Itachi:2, Gaara:1}}]},
+  {question:"Your favorite food:", answers:[{text:"Ramen", points:{Naruto:3}}, {text:"None", points:{Itachi:2, Neji:1}}, {text:"Sweet", points:{Sakura:2, Hinata:1}}, {text:"Healthy", points:{RockLee:2, Shikamaru:1}}]},
+  {question:"Pick a team role:", answers:[{text:"Leader", points:{Naruto:2, Kakashi:2, Sasuke:1}}, {text:"Strategist", points:{Shikamaru:2, Neji:1}}, {text:"Support", points:{Sakura:2, Hinata:2}}, {text:"Lone Wolf", points:{Itachi:2, Gaara:2}}]},
+  {question:"Pick a dream goal:", answers:[{text:"Become strongest / Hokage", points:{Naruto:3, RockLee:2}}, {text:"Protect loved ones", points:{Sakura:2, Hinata:2, Gaara:1}}, {text:"Gain knowledge / Master skills", points:{Shikamaru:2, Kakashi:1}}, {text:"Seek redemption / Mystery", points:{Itachi:2, Sasuke:2}}]}
+];
+
+let scores = {};
+let current = 0;
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.question;
+  const ansDiv = document.getElementById("answers");
+  ansDiv.innerHTML = "";
+  q.answers.forEach(a => {
+    const btn = document.createElement("button");
+    btn.innerText = a.text;
+    btn.onclick = () => {
+      for (let key in a.points) scores[key] = (scores[key] || 0) + a.points[key];
+      current++;
+      if(current < questions.length) showQuestion();
+      else showResult();
+    };
+    ansDiv.appendChild(btn);
+  });
+}
+
+function showResult() {
+  let maxScore = -1;
+  let character = "";
+  for (let key in scores) if(scores[key] > maxScore){ maxScore = scores[key]; character = key; }
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("characterName").innerText = character;
+  document.getElementById("characterImage").src = characters[character].image;
+  document.getElementById("characterDesc").innerText = characters[character].desc;
+  document.getElementById("result").style.display = "block";
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
