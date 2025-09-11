@@ -12,13 +12,13 @@
     background: radial-gradient(circle at top, #0a0a0a, #1b1b2f);
     color: #f5f5f5;
     text-align: center;
-    padding: 30px;
+    padding: 20px;
     overflow-x: hidden;
   }
 
   h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 2.5em;
+    font-size: 2.2em;
     color: #ff6f61;
     text-shadow: 0 0 10px #ff6f61, 0 0 20px #ff6f61;
     margin-bottom: 20px;
@@ -26,9 +26,10 @@
 
   #quiz, #result {
     max-width: 700px;
+    width: 95%;
     margin: auto;
     background: rgba(20, 20, 40, 0.95);
-    padding: 35px;
+    padding: 30px;
     border-radius: 20px;
     box-shadow: 0 0 30px #ff6f61, 0 0 50px #ff6f61 inset;
     transition: all 0.5s ease;
@@ -36,7 +37,7 @@
   }
 
   #question {
-    font-size: 1.5em;
+    font-size: 1.4em;
     margin-bottom: 20px;
   }
 
@@ -55,12 +56,13 @@
   }
 
   button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 20px #ff6f61, 0 0 30px #ffb88c;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff6f61, 0 0 25px #ffb88c;
   }
 
   #result img {
-    width: 250px;
+    width: 100%;
+    max-width: 250px;
     border-radius: 15px;
     margin: 20px 0;
     box-shadow: 0 0 25px #ff6f61;
@@ -73,13 +75,13 @@
 
   #characterName {
     font-family: 'Orbitron', sans-serif;
-    font-size: 2em;
+    font-size: 1.8em;
     color: #ff6f61;
     text-shadow: 0 0 10px #ff6f61, 0 0 20px #ffb88c;
   }
 
   #characterDesc {
-    font-size: 1.2em;
+    font-size: 1.1em;
     color: #ddd;
     margin-top: 10px;
   }
@@ -87,22 +89,37 @@
   /* Top-right Zoryn Hub Button */
   #hubBtn {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    top: 15px;
+    right: 15px;
     background: linear-gradient(45deg, #61ffb8, #1effd5);
     color: #0a0a0a;
     border-radius: 12px;
     padding: 10px 20px;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 14px;
     text-decoration: none;
     box-shadow: 0 0 10px #61ffb8, 0 0 20px #1effd5 inset;
     transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 999;
   }
 
   #hubBtn:hover {
     transform: scale(1.1);
     box-shadow: 0 0 20px #61ffb8, 0 0 30px #1effd5 inset;
+  }
+
+  /* Responsive Native Ad */
+  .native-ad {
+    width: 100%;
+    max-width: 728px;
+    margin: 20px auto;
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 1.8em; }
+    #question { font-size: 1.2em; }
+    button { font-size: 14px; padding: 10px 20px; }
   }
 </style>
 </head>
@@ -111,6 +128,13 @@
 <a id="hubBtn" href="https://thezoryn.github.io/zoryn/" target="_blank">Go to Zoryn Hub</a>
 
 <h1>Zoryn's Naruto Quiz</h1>
+
+<!-- Native Ad Placement -->
+<div class="native-ad">
+  <script async="async" data-cfasync="false" src="//pl27621271.revenuecpmgate.com/7da655ab037c66d5e0e98f8b16f02986/invoke.js"></script>
+  <div id="container-7da655ab037c66d5e0e98f8b16f02986"></div>
+</div>
+
 <div id="quiz">
   <div id="question"></div>
   <div id="answers"></div>
@@ -137,7 +161,6 @@ const characters = {
   "Itachi": { image: "https://via.placeholder.com/250x300?text=Itachi", desc: "Mysterious, intelligent, and calm." }
 };
 
-// Questions same as before
 const questions = [
   {question:"What's your favorite activity?", answers:[{text:"Training / Working hard", points:{Naruto:2, RockLee:2, Sasuke:1}}, {text:"Strategizing / Planning", points:{Shikamaru:2, Kakashi:1, Neji:1}}, {text:"Helping friends / Caring", points:{Sakura:2, Hinata:2, Naruto:1}}, {text:"Being mysterious / Alone", points:{Itachi:2, Gaara:2, Sasuke:1}}]},
   {question:"Choose a color:", answers:[{text:"Orange", points:{Naruto:2}}, {text:"Blue", points:{Sasuke:2, Kakashi:1}}, {text:"Pink", points:{Sakura:2}}, {text:"Green", points:{RockLee:2}}, {text:"Red", points:{Gaara:2}}]},
@@ -176,11 +199,11 @@ function showResult() {
   let maxScore = -1;
   let character = "";
   for (let key in scores) if(scores[key] > maxScore){ maxScore = scores[key]; character = key; }
-  document.getElementById("quiz").style.display = "none";
-  document.getElementById("characterName").innerText = character;
-  document.getElementById("characterImage").src = characters[character].image;
-  document.getElementById("characterDesc").innerText = characters[character].desc;
-  document.getElementById("result").style.display = "block";
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('characterName').innerText = character;
+  document.getElementById('characterImage').src = characters[character].image;
+  document.getElementById('characterDesc').innerText = characters[character].desc;
+  document.getElementById('result').style.display = 'block';
 }
 
 showQuestion();
@@ -188,4 +211,3 @@ showQuestion();
 
 </body>
 </html>
-
